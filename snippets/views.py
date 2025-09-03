@@ -14,7 +14,7 @@ def snippet_list(request):
     if request.method == 'GET':
         snippets = Snippet.objects.all()
         serializer = SnippetSerializer(snippets, many=True) # many true allows Serializer to compute list or queryset of objects, not just one
-        return JsonResponse(serializer.data, safe=False)
+        return JsonResponse(serializer.data, safe=False) # safe=False is required because JsonResponse by default only accepts a dictionary. Here, serializer.data is a list, so you need to tell Django it’s okay.
 
     elif request.method == 'POST':
         data = JSONParser().parse(request)
