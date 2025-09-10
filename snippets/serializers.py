@@ -29,14 +29,14 @@ class SnippetSerializer(serializers.HyperlinkedModelSerializer):
 
     class Meta:
         model = Snippet
-        fields = ['urls', 'id', 'highlight', 'owner', 'title', 'code', 'linenos', 'language', 'style']
+        fields = ['url', 'id', 'highlight', 'owner', 'title', 'code', 'linenos', 'language', 'style']
         
 class UserSerializer(serializers.HyperlinkedModelSerializer):
     snippets = serializers.HyperlinkedRelatedField(many=True, view_name='snippet-detail', read_only=True)
 
     class Meta:
         model = User
-        fields = ['uls', 'id', 'username', 'snippets']
+        fields = ['url', 'id', 'username', 'snippets']
 
 # class SnippetSerializer(serializers.ModelSerializer):
 #     owner = serializers.ReadOnlyField(source='owner.username')
